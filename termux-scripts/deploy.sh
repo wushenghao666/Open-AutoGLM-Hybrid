@@ -156,12 +156,13 @@ PYTHON_EOF
     print_success "混合方案脚本下载完成"
 }
 
-# 配置 GRS AI
-configure_grsai() {
-    print_info "配置 GRS AI..."
+# 配置智谱 BigModel
+configure_bigmodel() {
+    print_info "配置智谱 BigModel..."
     
     echo ""
-    echo "请输入您的 GRS AI API Key:"
+    echo "请输入您的智谱 BigModel API Key:"
+    echo "（API Key 可在 https://open.bigmodel.cn 申请）"
     read -p "API Key: " api_key
     
     if [ -z "$api_key" ]; then
@@ -174,10 +175,10 @@ configure_grsai() {
     cat > ~/.autoglm/config.sh << EOF
 #!/data/data/com.termux/files/usr/bin/bash
 
-# GRS AI 配置
-export PHONE_AGENT_BASE_URL="https://api.grsai.com/v1"
+# 智谱 BigModel 配置
+export PHONE_AGENT_BASE_URL="https://open.bigmodel.cn/api/paas/v4"
 export PHONE_AGENT_API_KEY="$api_key"
-export PHONE_AGENT_MODEL="gpt-4-vision-preview"
+export PHONE_AGENT_MODEL="autoglm-phone"
 
 # AutoGLM Helper 配置
 export AUTOGLM_HELPER_URL="http://localhost:8080"
@@ -193,7 +194,7 @@ EOF
     # 立即加载配置
     source ~/.autoglm/config.sh
     
-    print_success "GRS AI 配置完成"
+    print_success "智谱 BigModel 配置完成"
 }
 
 # 创建启动脚本
@@ -304,7 +305,7 @@ main() {
     download_autoglm
     install_autoglm
     download_hybrid_scripts
-    configure_grsai
+    configure_bigmodel
     create_launcher
     check_helper_app
     show_completion
