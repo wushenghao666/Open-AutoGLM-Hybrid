@@ -201,6 +201,9 @@ EOF
 create_launcher() {
     print_info "创建启动脚本..."
     
+    # 确保 ~/bin 目录存在
+    mkdir -p ~/bin
+    
     # 创建 autoglm 命令
     cat > ~/bin/autoglm << 'LAUNCHER_EOF'
 #!/data/data/com.termux/files/usr/bin/bash
