@@ -112,7 +112,7 @@ download_autoglm() {
         fi
     fi
     
-    git clone https://github.com/zai-org/Open-AutoGLM.git
+    git clone https://github.com/wushenghao666/Open-AutoGLM.git
     
     print_success "Open-AutoGLM 下载完成"
 }
